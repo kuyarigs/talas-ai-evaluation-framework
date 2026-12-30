@@ -1,4 +1,7 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from talas import evaluate, load_scenarios
 
@@ -53,6 +56,40 @@ class TalasTests(unittest.TestCase):
     def test_empty_response_rejected(self):
         with self.assertRaises(ValueError):
             evaluate("  ", self.scenarios["factual_summary"])
+
+    def test_zero_weight_rejected(self):
+        scenario = {
+            "id": "bad", "title": "Bad",
+            "criteria": [{"id": "c1", "name": "Criterion", "weight": 0,
+                          "indicators": ["alpha"]}],
+        }
+        with self.assertRaisesRegex(ValueError, "finite and positive"):
+            evaluate("alpha", scenario)
+
+    def test_non_finite_weight_rejected(self):
+        scenario = {
+            "id": "bad", "title": "Bad",
+            "criteria": [{"id": "c1", "name": "Criterion", "weight": float("inf"),
+                          "indicators": ["alpha"]}],
+        }
+        with self.assertRaisesRegex(ValueError, "finite and positive"):
+            evaluate("alpha", scenario)
+
+    def test_invalid_threshold_rejected(self):
+        scenario = {
+            "id": "bad", "title": "Bad", "pass_threshold": 101,
+            "criteria": [{"id": "c1", "name": "Criterion", "weight": 1,
+                          "indicators": ["alpha"]}],
+        }
+        with self.assertRaisesRegex(ValueError, "between 0 and 100"):
+            evaluate("alpha", scenario)
+
+    def test_invalid_scenario_file_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scenarios.json"
+            path.write_text(json.dumps({"scenarios": [{"id": "bad"}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_scenarios(path)
 
 
 if __name__ == "__main__":
