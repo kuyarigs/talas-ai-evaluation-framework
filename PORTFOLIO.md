@@ -13,8 +13,9 @@ This index records software projects that are actually present in this GitHub ac
 - **Repository:** [kuyarigs/talas-ai-evaluation-framework](https://github.com/kuyarigs/talas-ai-evaluation-framework)
 - **Discipline:** Developer tools, AI evaluation
 - **Current version:** 0.1.0
-- **Current scope:** A Python command-line harness for deterministic, rubric-based response scoring, configurable scenarios, JSON reports, and unit-test fixtures.
-- **Status:** Initial implementation committed; local execution and automated test results have not yet been independently verified.
+- **Current scope:** A Python command-line harness for deterministic, rubric-based response scoring, configurable scenarios, JSON reports, input validation, and unit-test fixtures.
+- **Validation:** GitHub Actions unit-test workflow passed on Python 3.10, 3.11, 3.12, and 3.13.
+- **Status:** Initial implementation and CI validation complete; further design review and feature development remain.
 - **Important limitation:** The bundled scenarios are illustrative. They are not an official Aribase rubric and must not be represented as such.
 
 ## Development roadmap
