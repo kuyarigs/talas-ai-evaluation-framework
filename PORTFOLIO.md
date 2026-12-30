@@ -36,8 +36,8 @@ This index records software projects that exist in this GitHub account. Planned 
 - **Current version:** 0.1.0 (initial implementation)
 - **Scope:** CSV, JSON, and JSONL ingestion; data-contract validation; normalization; deterministic deduplication; invalid-record quarantine; DuckDB batch loading; and data-quality reporting.
 - **Documentation:** README, architecture guide, and data-contract specification.
-- **Validation:** GitHub Actions CI matrix configured for Python 3.10–3.13. Initial CI passed; follow-up JSONL and quarantine-format regression fixes are being verified in the latest runs.
-- **Status:** In development; not yet marked CI-verified.
+- **Validation:** GitHub Actions test suite passed on Python 3.10, 3.11, 3.12, and 3.13 after JSONL input and quarantine-format regression fixes.
+- **Status:** Initial implementation and CI validation complete; further engineering review and feature development remain.
 - **Limitations:** Local batch processing and local DuckDB storage; no distributed orchestration or concurrent multi-worker design.
 
 ## Development roadmap
