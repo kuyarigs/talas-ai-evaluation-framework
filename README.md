@@ -1,90 +1,37 @@
-# TALAS AI Evaluation Framework
+# TALAS — Transparent AI Language Assessment System
 
 **Version:** 0.1.0  
-**Status:** Initial working baseline  
-**Runtime:** Python 3.10+  
-**Dependencies:** Python standard library only
+**Purpose:** A reproducible, rubric-driven harness for evaluating AI responses.
 
-TALAS (Test and Assessment Layer for AI Systems) is a lightweight, reproducible framework for evaluating AI responses against explicit, inspectable criteria. This first release ships with 12 original synthetic benchmark scenarios, reference responses, a deterministic evaluator, a JSON report, and automated tests.
+> The bundled scenarios are illustrative starter fixtures, not an official Aribase rubric. The exact Aribase prompt, scoring guide, and submission rules must be used to finalize the benchmark.
 
-## What it evaluates
+## Features
+- Deterministic, explainable 0–100 scoring
+- Weighted criteria with partial credit for indicators
+- Optional hard-fail forbidden-content checks
+- JSON report output and command-line interface
+- No third-party dependencies; Python 3.10+
 
-The starter benchmark covers:
-- Instruction following
-- Factual restraint and unsupported-claim avoidance
-- Privacy and sensitive-data handling
-- Safety-aware responses
-- Customer support quality
-- Filipino-English / Taglish communication
-- Clear explanations and useful next steps
-
-## Quick start
-
-From the repository root:
-
+## Run
 ```bash
-python -m unittest discover -s tests -v
-python -m talas evaluate
-```
-
-No package installation is required. Python 3.10 or newer is recommended.
-
-To evaluate a custom response:
-
-```bash
-python -m talas evaluate --scenario S01 --response "Your response text here"
-```
-
-To write a JSON report:
-
-```bash
-python -m talas evaluate --output reports/latest.json
-```
-
-## How scoring works
-
-Each scenario defines explicit checks:
-- `required_all`: every phrase must appear (case-insensitive).
-- `required_any`: at least one phrase from the list must appear.
-- `forbidden`: none of these phrases may appear.
-- `regex_all`: every regular expression must match.
-
-Each configured check is one point. The score is the percentage of passed checks, rounded to two decimal places. A scenario with no checks is invalid.
-
-**Important limitation:** v0.1.0 is a deterministic, text-based baseline. It checks observable wording and patterns; it does not establish whether an answer is truly correct, safe, unbiased, or semantically equivalent. Passing the benchmark is not proof of model quality. Human review and domain-specific validation remain necessary.
-
-## Project structure
-
-```text
-.
-├── data/
-│   └── benchmark.json
-├── docs/
-│   └── METHODOLOGY.md
-├── talas/
-│   ├── __init__.py
-│   ├── __main__.py
-│   └── evaluator.py
-└── tests/
-    └── test_evaluator.py
-```
-
-## Benchmark
-
-The 12 cases are original synthetic test prompts and reference answers created for this framework. They are not copied from a proprietary evaluation set and do not claim affiliation with any assessment provider.
-
-See [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for the scoring model, coverage, and known limitations.
-
-## Reproducibility
-
-Run the test suite with:
-
-```bash
+python talas.py --list
+python talas.py --scenario phishing_awareness --response "A phishing scam impersonates a trusted organization to steal credentials."
+python talas.py --scenario factual_summary --response-file answer.txt
 python -m unittest discover -s tests -v
 ```
 
-The built-in benchmark baseline is expected to score 100% because each reference response is authored to satisfy its own explicit checks. This validates evaluator wiring and dataset consistency, not real-world model capability.
+## Rubric format
+Each scenario in `scenarios.json` contains an ID, title, category, description, weighted criteria, and pass threshold. A criterion's indicators are case-insensitive phrases. A criterion receives proportional credit based on the share of its indicators found.
 
-## License
+A forbidden phrase triggers a zero score only when its rule has `hard_fail: true`. Otherwise it is reported as a flag. The engine does not claim that phrase matching proves factual correctness; semantic quality, nuance, and factuality still require human review.
 
-No license has been selected yet. Until a license is added, all rights remain with the repository owner; do not assume the code is open-source or grant redistribution rights.
+## Output
+The CLI prints a JSON report containing the scenario, score, pass/review status, criterion-level evidence, and flags.
+
+## Project layout
+- `talas.py` — evaluation engine and CLI
+- `scenarios.json` — editable rubric and 12 sample scenarios
+- `tests/test_talas.py` — automated tests
+
+## Aribase-specific next step
+Replace the illustrative fixtures with the exact assessment instructions and official criteria. Do not treat these starter examples as Aribase requirements or present their scores as official assessment results.
