@@ -98,7 +98,7 @@ The CLI prints a JSON report containing the scenario identifier and title, numer
 
 GitHub Actions runs the unit test suite on Python 3.10, 3.11, 3.12, and 3.13. The recorded workflow run for the current CI setup completed successfully on all four versions.
 
-[View the successful workflow run](https://github.com/kuyarigs/talas-ai-evaluation-framework/actions/runs/52670364563).
+[View the successful workflow run](https://github.com/kuyarigs/talas-ai-evaluation-framework/actions/runs/52730556468).
 
 ## Limitations and responsible use
 
